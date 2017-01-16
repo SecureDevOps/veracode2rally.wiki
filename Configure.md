@@ -1,4 +1,3 @@
-#Configuring Veracode2Rally#
 
 Before running Veracode2Rally, it must be configured to map a Veracode project with its corresponding Rally project. Configuration information is stored in an XML file called "veracode2rally_config.xml". 
 
