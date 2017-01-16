@@ -109,30 +109,7 @@ Veracode2Rally can use custom fields in Rally. This enables developers to propos
 Below are sample specifications to be given to a Rally administrator to create these custom fields. What specifically to name the field is optional, but be aware that custom fields in Rally when called through the API require that a "c_" be placed in front of the field name as demonstrated in the example above.  
 
 
-<br>
-**Add Custom Field**
-<br>
-Name: Action
-<br>
-DisplayName: Action
-<br>
-Type: Drop Down List
-<br>
-Visible This Project: Yes
-<br>
-Values:
-<br>
-- Add Comment
-<br>
-- Mitigate by Design
-<br>
-- Mitigate by Network Environment
-<br>
-- Mitigate by OS Environment
--<br>
-- Potential False Positive
-<br>
-<br>
+
 **Add Custom Field**
 <br>
 Name: Comment
@@ -166,3 +143,24 @@ Type: String
 Visible This Project: Yes
 <br>
 <br>
+**Add Custom Field**
+<br>
+Name: Action
+<br>
+DisplayName: Action
+<br>
+Type: Drop Down List
+<br>
+Visible This Project: Yes
+<br>
+Values:
+<br>
+- Add Comment
+<br>
+- Mitigate by Design
+<br>
+- Mitigate by Network Environment
+<br>
+- Mitigate by OS Environment
+-<br>
+- Potential False Positive
