@@ -1,6 +1,6 @@
 # Veracode2Rally
 * [Home][home]
-* [Configure][configure]
+* [Configure OverView][configureoverview]
 
 [home]: https://github.com/SecureDevOps/veracode2rally/wiki
-[configure]: https://github.com/SecureDevOps/veracode2rally/wiki/Configure
+
