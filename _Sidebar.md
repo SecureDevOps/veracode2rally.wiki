@@ -3,5 +3,5 @@
 * [Configuration][configuration]
 
 [home]: https://github.com/SecureDevOps/veracode2rally/wiki
-[configureoverviw]: https://github.com/SecureDevOps/veracode2rally/wiki/Configure-Overview
+[configuration]: https://github.com/SecureDevOps/veracode2rally/wiki/Configuration
 
