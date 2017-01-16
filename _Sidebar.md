@@ -1,7 +1,7 @@
 # Veracode2Rally
 * [Download, Run, Install][home]
-* [Configure - Overview][configureoverview]
+* [Configuration][configureoverview]
 
 [home]: https://github.com/SecureDevOps/veracode2rally/wiki
-[configureoverview]: https://github.com/SecureDevOps/veracode2rally/wiki/Configure-Overview
+[configureoverviw]: https://github.com/SecureDevOps/veracode2rally/wiki/Configure-Overview
 
