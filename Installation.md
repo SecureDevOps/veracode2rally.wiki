@@ -1,4 +1,3 @@
-#Installation#
 Download **veracode2rally_app.zip** located on GitHub at:
 [https://github.com/SecureDevOps/veracode2rally/blob/master/app/veracode2rally_app.zip?raw=true](https://github.com/SecureDevOps/veracode2rally/blob/master/app/veracode2rally_app.zip?raw=true "cc")
 
