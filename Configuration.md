@@ -1,50 +1,55 @@
-Before running Veracode2Rally, it must be configured to map a Veracode project with its corresponding Rally project. Configuration information is stored in an XML file called "veracode2rally_config.xml". 
 
-The recommended method to enter this data is through the included application "veracode2rallyConfig.jar". When using this utility it is best to use the Oracle version of java, not OpenJDK. Launch the application by entering:
+#Configuration#
+
+Before running Veracode2Rally, it must be configured to map a Veracode application to its corresponding Rally project, store credentials and designate any desired custom fields. Configuration information is saved to **veracode2rally_config.xml** in the resources folder. 
+
+The recommended method to configure Veracode2Rally is run the included configuration utility **veracode2rallyConfig.jar**. This application must use the Oracle version of Java, not OpenJDK. Launch the application by entering:
 
     java -jar veracocde2rallyConfig.jar
 
 to view the main screen.
 
-![](http://i.imgur.com/vFs1ovG.png)
 
-The file created should be named veracode2rally_config.xml file should and saved to the resources folder of the veracode2rally application folder.
+![](https://github.com/SecureDevOps/veracode2rally/blob/gh-pages/images/veracode2rally_config_open.png?raw=true)
 
-Each tab represents specific configuration  for Veracode2Rally
+
+
+
+Open the blank **veracode2rally_config.xml** file in the resources folder by clicking FILE, then OPEN and save back to that location by clicking FILE, then SAVE when configuration is complete. Each tab represents a needed configuration for Veracode2Rally.
 
 #Project Mapping Tab#
 
-The purpose of the Project Mapping tab is to map what application in Veracode to what project in Rally. Project mapping records are created with a 1:1 relationship of a Veracode project with its corresponding Rally project. A single record or multiple project mapping records can be created. Each veracode2rally synchronization will cycle through all project mapping records. Click New to create a new Project mapping record
+The purpose of the Project Mapping tab is to map what application in Veracode corresponds to what project in Rally. Project mapping records are created with a 1:1 relationship. Each application in Veracode corresponds to a project in Rally. A single record or many project mapping records can be created. Each Veracode2Rally synchronization will cycle through all project mapping records created. Click New to create a new Project mapping record.
 
-![](http://i.imgur.com/k7vvh75.png)
+![](https://github.com/SecureDevOps/veracode2rally/blob/gh-pages/images/project_mapping.png?raw=true)
 
 
-**Veracode App Name**
+**Veracode App Name - Optional**
 <br>
-The name of the application in Veracode. The "Application Name" as listed in Veracode. This field is not required.
+The "Application Name" as listed in Veracode.
 
-**Veracode App ID**
+**Veracode App ID - Required**
 <br>
-The Veracode appid is a number as listed in Veracode. REQUIRED. To find the appid of your application, navigate to the main profile page for that application. The appid is the second number in the URL between the second and third colon.   
+To find the appid of your application, navigate to the main profile page for that application in Veracode. The appid is the second number in the URL between the second and third colon.   
 
 
-![](http://i.imgur.com/uq00gT4.png)
+![](https://github.com/SecureDevOps/veracode2rally/blob/gh-pages/images/veracode_appid.png?raw=tru)
 
 The Veracode appid for the example above is: 123456
 
-**Rally Project Name**
+**Rally Project Name - Optional**
 <br>
 The project name as listed in Rally. This field is not required.
 
-**Rally Project ID**
+**Rally Project ID - Required**
 <br>
-The ID for the Rally project. REQUIRED. To find the Rally ID for the project, navigate to the Rally dashboard for that project.The project ID is the first number listed in the URL.
+To find the Rally ID for the project, navigate to the Rally dashboard for that project.The project ID is the first number listed in the URL.
 
-![](http://i.imgur.com/tDuQ60d.png)
+![](https://github.com/SecureDevOps/veracode2rally/blob/gh-pages/images/rally_project_id.png?raw=true)
 
 The Rally Project ID for the example above is: 12345678901
 
-**Import**
+**Import - Required**
 <br>
 Pick one of the four choices of what flaws are to be exported out of Veracode and into Rally.
 
@@ -56,94 +61,62 @@ Pick one of the four choices of what flaws are to be exported out of Veracode an
 
 #Veracode Credentials Tab#
 
-A valid Veracode and Rally account is required to use the Veracode2Rally application. Credentials to these accounts are stored in veracode2rally_config.xml. To be able to access the Veracode APIs, the account used by Veracode2Rally  must either have a human or non-human API customer account and the associated user roles for specific API tasks.
+Veracode credentials are stored in **veracode2rally_config.xml**. A Username/Password combination, API ID/Key combination or both can be stored. For Veracode accounts that use Single sign-on (SSO), an API ID/Key should be used.
 
-![](http://i.imgur.com/J3xts2g.png)
+![](https://github.com/SecureDevOps/veracode2rally/blob/gh-pages/images/veracode_credentials.png?raw=true)
 
 
-When using a human account, enter the Veracode Username/Veracode Password and select  Username/Password for the **"Login with"** dropdown.
+When using a human account, enter the Veracode Username/Veracode Password and select Username/Password in the **"Login with"** dropdown.
 
-For an API account, enter the Veracode API ID/Veracode API Key and select  API ID/Key for the **"Login with"** dropdown.
+For an API account, enter the Veracode API ID/Veracode API Key and select  API ID/Key in the **"Login with"** dropdown.
 
-Credentials for both Username/Password and API ID/Key can be entered but only the credential selected by the **"Login with"** dropdown will be used.
+Credentials for both Username/Password and API ID/Key can be entered but only the credential selected by the **"Login with"** dropdown will be used during synchronization.
 
 **Encrypt Password and Key**
 
-Checking this box encrypts the Veracode Password and API Key in encrypted form when writing to veracode2rally_config.xml. If you wish to use this feature, it is recommended that you change the default password located in credentials.java and veracode2rallyConfig.java.
+Checking this box stores the Veracode Password and API Key in encrypted form when writing to **veracode2rally_config.xml**. If you wish to use this feature, it is recommended that you change the default password located in credentials.java and veracode2rallyConfig.java.
 
 
 #Rally Credentials Tab#
 
-A valid Veracode and Rally account is required to use the Veracode2Rally application. Credentials to these accounts are stored in veracode2rally_config.xml. To be able to access the Rally APIs, the account used by Veracode2Rally  must have the appropriate access to the Rally project. Users can acquire a Rally API Key by navigating to:
+Rally credentials are stored in **veracode2rally_config.xml**. A Username/Password combination, API Key or both can be stored. For Rally accounts that use Single sign-on (SSO), an API Key should be used. Users can acquire a Rally API Key by navigating to:
 
 [https://rally1.rallydev.com/login/](https://rally1.rallydev.com/login/ "Rally Account Page")
 
 and click API KEYS
 
-Having a Veracode or Rally account associated with Single Sign-on may cause problems with access when using Veracode2Rally. For those cases, using an API account is recommended.
 
-![](http://i.imgur.com/kiZK7MG.png)
+![](https://github.com/SecureDevOps/veracode2rally/blob/gh-pages/images/rally_credentials.png?raw=true)
 
-When using a human account, enter the Rally API Key and select  Username/Password for the **"Login with"** dropdown.
+When using a regular user account, enter the Rally Username and Password and select Username/Password in the **"Login with"** dropdown.
 
-For an API account, enter the Veracode API ID/Veracode API Key and select  API Key for the **"Login with"** dropdown. Only the Rally API Key is needed when using this option.
+For an API account, enter the Rally API Key and select  API Key in the **"Login with"** dropdown. Only the Rally API Key is needed when using this option.
 
-Credentials for both Username/Password and API Key can be entered but only the credential selected by the **"Login with"** dropdown will be used.
+Credentials for both Username/Password and API Key can be entered but only the credential selected by the **"Login with"** dropdown will be used during synchronization.
 
 **Encrypt Password and Key**
 
-Checking this box encrypts the Rally Password and API Key in encrypted form when writing to veracode2rally_config.xml. If you wish to use this feature, it is recommended that you change the default password located in credentials.java and veracode2rallyConfig.java.
+Checking this box stores the Rally Password and API Key in encrypted form when writing to **veracode2rally_config.xml**. If you wish to use this feature, it is recommended that you change the default password located in credentials.java and veracode2rallyConfig.java.
 
 #Rally Custom Fields Tab#
 
-Veracode2Rally can use custom fields in Rally. This enables developers to propose mitigations from Rally back to Veracode. For more information about this, please view the demo video on Veracode2Rally at:
+Veracode2Rally can use custom fields in Rally. This enables developers to propose mitigations in Rally and synchronize them with Veracode. To see more about this, please view the demo video at:
 
 [http://veracode2rally.com](http://veracode2rally.com "http://veracode2rally.com")
 <br>
 
- Once approved in Veracode, veracode2rally communicates this to Rally and closes the ticket. None of the entries on this tab are required. If you do not want to propose mitigations this way, please leave these boxes blank.
+ **THIS FEATURE IS OPTIONAL**. None of the entries on this tab are required. If you do not want to use the propose mitigation from Rally feature, leave these boxes blank.
 
-![](http://i.imgur.com/fRvKgdB.png)
+![](https://github.com/SecureDevOps/veracode2rally/blob/gh-pages/images/rally_custom_fields.png?raw=true)
 
 
 Below are sample specifications to be given to a Rally administrator to create these custom fields. What specifically to name the field is optional, but be aware that custom fields in Rally when called through the API require that a "c_" be placed in front of the field name as demonstrated in the example above.  
 
-
-
-**Add Custom Field**
+**Mitigation Action - Optional**
 <br>
-Name: Comment
+Maps to the Mitigation Action dropdown in Veracode
 <br>
-DisplayName: Comment
-<br>
-Type: Text
-<br>
-Visible This Project: Ye
-<br>
-<br>
-**Add Custom Field**
-<br>
-Name: MitigationHistory
-<br>
-DisplayName: MitigationHistory
-<br>
-Type: Text
-<br>
-Visible This Project: Yes
-<br>
-<br>
-**Add Custom Field**
-<br>
-Name: VeracodeID
-<br>
-DisplayName: VeracodeID
-<br>
-Type: String
-<br>
-Visible This Project: Yes
-<br>
-<br>
-**Add Custom Field**
+**In Rally, Add Custom Field**
 <br>
 Name: Action
 <br>
@@ -164,3 +137,55 @@ Values:
 - Mitigate by OS Environment
 -<br>
 - Potential False Positive
+
+
+
+**Mitigation Comment - Optional**
+<br>
+Maps to the Comment text box located next to the Mitigation Action dropdown in Veracode
+<br>
+**In Rally, Add Custom Field**
+<br>
+Name: Comment
+<br>
+DisplayName: Comment
+<br>
+Type: Text
+<br>
+Visible This Project: Yes
+<br>
+
+
+
+**Mitigation History - Optional**
+<br>
+Represents a history of all mitigation actions and comments stored in Veracode
+<br>
+**In Rally, Add Custom Field**
+<br>
+Name: MitigationHistory
+<br>
+DisplayName: MitigationHistory
+<br>
+Type: Text
+<br>
+Visible This Project: Yes
+<br>
+
+
+
+**Unique ID - Optional**
+<br>
+Veracode2Rally creates a unique ID for each flaw and by default stores it in the Rally Description field. Users who want to store this identifier in a separate field for reporting purposes should create a Rally custom field using the specifications below and indicate the name of that field in this box.
+<br>
+**Add Custom Field**
+<br>
+Name: VeracodeID
+<br>
+DisplayName: VeracodeID
+<br>
+Type: String
+<br>
+Visible This Project: Yes
+<br>
+<br>
