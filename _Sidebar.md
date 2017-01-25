@@ -1,9 +1,9 @@
 # Veracode2Rally
 * [Home][home]
-* [Install][install]
+* [Installation][installation]
 * [Configuration][configuration]
 
 [home]: https://github.com/SecureDevOps/veracode2rally/wiki
-[install]: https://github.com/SecureDevOps/veracode2rally/wiki/Install
+[installation]: https://github.com/SecureDevOps/veracode2rally/wiki/Installation
 [configuration]: https://github.com/SecureDevOps/veracode2rally/wiki/Configuration
 
