@@ -1,9 +1,7 @@
 
 # Veracode2Rally QuickStart #
 ----------
-
 This document focuses on the basics of getting up and running with Veracode2Rally. Those wanting to explore more advanced configurations such as modifying the underlying XSL file for complex field mapping or review the XSD (XML Schema Definition) for veracode2rally_config.xml should review the documentation at [http://veracode2rally.com](http://veracode2rally.com "http://veracode2rally.com")
-
 
 #Requirements#
 
