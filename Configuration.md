@@ -1,6 +1,3 @@
-
-#Configuration#
-
 Before running Veracode2Rally, it must be configured to map a Veracode application to its corresponding Rally project, store credentials and designate any desired custom fields. Configuration information is saved to **veracode2rally_config.xml** in the resources folder. 
 
 The recommended method to configure Veracode2Rally is run the included configuration utility **veracode2rallyConfig.jar**. This application must use the Oracle version of Java, not OpenJDK. Launch the application by entering:
